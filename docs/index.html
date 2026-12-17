@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>etincelle: fire, smoke and explosion sprite sheets from a text file</title><meta name="description" content="Fire, smoke, dust and explosion flipbooks from a short text file, written for coding agents. One Linux binary, no GPU, no engine. Free for noncommercial use; commercial use needs a licence.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="etincelle: fire, smoke and explosion sprite sheets from a text file"><meta property="og:description" content="Fire, smoke, dust and explosion flipbooks from a short text file, written for coding agents. One Linux binary, no GPU, no engine. Free for noncommercial use; commercial use needs a licence."><meta property="og:url" content="https://javimosch.github.io/etincelle/"><meta property="og:image" content="https://javimosch.github.io/etincelle/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#0f211b;font:16.5px/1.6 system-ui,sans-serif}
+.w{max-width:920px;margin:0 auto;padding:0 20px}header{display:flex;gap:28px;align-items:center;padding-top:56px;flex-wrap:wrap}
+h1{font-size:56px;line-height:1;margin:0 0 8px;letter-spacing:-.03em}h2{margin:56px 0 16px;font-size:28px}
+a{color:#12503c}.btn{display:inline-block;background:#12503c;color:#fff;text-decoration:none;font-weight:700;padding:11px 18px;border-radius:9px;margin-right:10px}
+pre{background:#0f211b;color:#dcece4;padding:20px;border-radius:14px;overflow-x:auto;font-size:13.5px}code{font-family:ui-monospace,Menlo,monospace}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{background:#fff;border:1px solid #dbe0d8;border-radius:14px;padding:18px}.card h3{margin:0 0 4px}.card p{margin:0}
+.note{border-left:5px solid #ff5d3b;background:#fff;padding:14px 18px;border-radius:8px}footer{margin:64px 0 32px;font-size:14px;color:#3b4f47}
+img.sheet,video{width:100%;border-radius:14px;display:block;background:#0f211b}
+</style></head><body><div class="w">
+<header><img src="icon.svg" width="140" height="140" alt="etincelle"><div><h1>etincelle</h1><p>Fire, smoke, dust and explosion sprite sheets from a short text file, written for coding agents. One Linux binary, no GPU, no engine, no art files.</p>
+<a class="btn" href="https://github.com/javimosch/etincelle/releases/latest">Download</a><a href="https://github.com/javimosch/etincelle">GitHub</a></div></header>
+<p class="note">Early version (0.1). Linux x86-64 only. Free for noncommercial use. <strong>Commercial use, including shipping its sprite sheets in a commercial project, needs a licence</strong> (<a href="https://github.com/javimosch/etincelle/blob/main/COMMERCIAL.md">terms</a>, <a href="mailto:javi@intrane.fr">javi@intrane.fr</a>).</p>
+<h2>What it makes</h2>
+<img class="sheet" src="effects.jpg" alt="Eight sprite-sheet frames: a fireball, a mushroom blast, an artillery burst, a firework, a campfire, a smoke column, a volcano and a black smoke tower" width="1200" height="600">
+<p>One frame from each of eight effects, all baked by etincelle on a CPU. Each effect is a PNG atlas of transparent frames you play as a billboard sprite.</p>
+<h2>In a game</h2>
+<video controls preload="none" src="etincelle-combat-demo.webm" aria-label="A 45 second Godot scene: tank hits, a tank against a building, mortars, and 250 kg and 500 kg bombs, using etincelle sprite sheets and refrain sound effects"></video>
+<p>A Godot scene (45 s, with sound) where every fireball, spark and dust cloud is an etincelle sheet. The tanks and buildings are plain boxes. The demo and its effect files are in the release's <code>etincelle-extras.tar.gz</code>.</p>
+<h2>Use</h2><pre><code>curl -fsSLO https://github.com/javimosch/etincelle/releases/latest/download/etincelle-linux-x86_64
+chmod +x etincelle-linux-x86_64 &amp;&amp; ./etincelle-linux-x86_64 install
+
+etincelle bake fx.fx --out out             # out/NAME.png, JSON on stdout
+etincelle bake fx.fx --out out --relight   # plus sheets you can relight at runtime
+etincelle guide                            # every key, as JSON
+
+# fx.fx
+effect boom explosion
+  time sunset
+  radius 1.4
+  sparks 80</code></pre>
+<h2>What it does</h2><div class="g">
+<div class="card"><h3>Four kinds</h3><p>Explosion, dust, smoke and fire. Smoke and fire loop; an explosion fades out.</p></div>
+<div class="card"><h3>Time of day</h3><p>Morning, noon, sunset and night set the sun and the sky, or give a sun direction yourself.</p></div>
+<div class="card"><h3>Relightable</h3><p>Optional extra sheets and a Godot shader let one bake follow the sun at runtime.</p></div>
+<div class="card"><h3>Same file, same frames</h3><p>A file and a seed give the same atlas every time. A 96-cell, 64-frame bake takes roughly 15 to 25 seconds.</p></div></div>
+<p>Early limits: small hits are the weakest effects, plain blasts of different sizes look alike, and frame cost inside a full game has not been measured.</p>
+<p>It sends anonymous usage counts; <code>ETINCELLE_TELEMETRY=0</code> or <code>DO_NOT_TRACK=1</code> turns them off (<a href="https://github.com/javimosch/etincelle#telemetry">what is sent</a>).</p>
+<footer>More from <a href="https://machin-technologies.intrane.fr">Machin Technologies</a> · part of <a href="https://intrane.fr">intrane</a></footer>
+</div></body></html>

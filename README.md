@@ -1,4 +1,8 @@
+<p align="center"><img src="docs/icon.svg" width="112" alt="etincelle"></p>
+
 # etincelle
+
+[Website and samples](https://javimosch.github.io/etincelle/)
 
 Free for noncommercial use. **Commercial use needs a licence: javi@intrane.fr** ([terms](COMMERCIAL.md)).
 
